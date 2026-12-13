@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "deciding": [
+  {
+   "id": "K1",
+   "rule": "Each incident's correct response is the answer key in source/question-bank.json, written from the VKS course lectures and labs (VKSAD9, VKSCC9/91, VKSDDO9/91, VKSAT91) and cited per item in its ref field.",
+   "source": "source/question-bank.json (ref per item)",
+   "decides": "whether an incident is resolved (health, streak, score)"
+  },
+  {
+   "id": "K2",
+   "rule": "Build-list items are used only for truly sequential workflows; independent steps are multiple selection (audit 2026-11-25: Q068 and Q213 converted; Q114, Q129, Q164, Q174, Q183, Q187, Q188, Q204 tightened).",
+   "source": "vcap-study notes.md / rebuild prompt section 6",
+   "decides": "order grading"
+  },
+  {
+   "id": "K3",
+   "rule": "Campaign shifts are sized like the 60-item exam, weighted by each section's share of the 33 objectives: 5/11/9/26/9.",
+   "source": "Exam guide (Nov 2026): 5 sections, 33 objectives; no official weights published",
+   "decides": "which incidents a campaign deals"
+  }
+ ],
+ "gaps": [
+  "Objective 2.5 air-gapped content library procedure is not covered by the course materials; no item invents it.",
+  "Registry secrets via the vcf registry-secret plugin are mentioned, not demonstrated."
+ ]
+}

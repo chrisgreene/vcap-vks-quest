@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "frozen": true,
+ "userWords": "Use Game-Anything to build a game that covers all of these questions (the 233-item VCAP VKS 3V0-24.25 practice bank). Quiz-driven with real stakes; all seven exam item types playable natively; grading matches the answer keys; show answer, explanation and source after each answer; progress across runs with a missed-only replay; section/objective filters; start, pause and play-again; desktop and mobile.",
+ "requirements": [
+  {
+   "id": "R1",
+   "source": "user",
+   "text": "All 233 bank items ship unchanged in the game data and a full audit run reaches every one.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/check-bank.mjs"
+   }
+  },
+  {
+   "id": "R2",
+   "source": "domain",
+   "text": "Grading uses the bank's answer keys exactly: mc index; ms and hot index sets; build list in the stored order; matching by each pair's right text; drag and drop by each item's category; point and click by the exact label.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/check-bank.mjs"
+   }
+  },
+  {
+   "id": "R3",
+   "source": "genre",
+   "text": "A wrong answer costs 20 cluster health (30 on a boss incident, half in gentle mode); health 0 ends the run in an outage.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  },
+  {
+   "id": "R4",
+   "source": "genre",
+   "text": "Consecutive correct answers raise the multiplier to x2, x3, x4 at 3, 6 and 9; every 5 in a row restores 10 health.",
+   "check": {
+    "kind": "code",
+    "file": "game/sim.js"
+   }
+  },
+  {
+   "id": "R5",
+   "source": "genre",
+   "text": "Each exam section is a shift ending in a boss of up to 3 multi-step incidents; answering all boss incidents correctly restores 25 health and awards 500 points.",
+   "check": {
+    "kind": "code",
+    "file": "game/sim.js"
+   }
+  },
+  {
+   "id": "R6",
+   "source": "user",
+   "text": "After each answer the player sees the verdict, their answer if wrong, the correct answer, the explanation and the source with the full objective text.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  },
+  {
+   "id": "R7",
+   "source": "user",
+   "text": "Progress (seen, last result) persists in localStorage; campaigns deal unseen items first, then missed; Postmortem mode replays only missed items.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  },
+  {
+   "id": "R8",
+   "source": "user",
+   "text": "Filters by section, objective (full exam-guide text) and item type.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  },
+  {
+   "id": "R9",
+   "source": "harness",
+   "text": "Ready screen states the goal and deciding rules; start, pause (nothing changes while paused), resume, quit, results and play again work by keyboard, mouse and touch.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  },
+  {
+   "id": "R10",
+   "source": "user",
+   "text": "Works on a 390x844 phone with no horizontal overflow; drag uses pointer events with tap-to-place fallback.",
+   "check": {
+    "kind": "script",
+    "run": "node tools/play-verify.mjs"
+   }
+  }
+ ]
+}

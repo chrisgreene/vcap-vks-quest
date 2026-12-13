@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VKS On-Call — a VCAP VKS 3V0-24.25 review game</title>
+<meta name="description" content="Keep a VCF fleet alive by resolving VKS incidents: all 233 VCAP VKS (3V0-24.25) practice items in seven exam item types.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,18 58,46 32,60 6,46 6,18' fill='%2300d1b2'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' font-family='monospace' fill='%230b1222'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><span class="hex">K</span><span><b>VKS On-Call</b><small>VCAP VKS 3V0-24.25 review</small></span></div>
+    <div class="top-actions"><button id="pauseBtn" class="ghost hidden" aria-label="Pause (P)">❚❚ Pause</button></div>
+  </header>
+
+  <main>
+    <section id="ready" class="screen" aria-labelledby="readyTitle"></section>
+    <section id="play" class="screen hidden" aria-live="polite"></section>
+    <section id="results" class="screen hidden"></section>
+  </main>
+
+  <div id="pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="panel">
+      <h2 id="pauseTitle">Paused</h2>
+      <p>The incident is hidden while you are paused. Nothing changes until you resume.</p>
+      <div class="row center">
+        <button id="resumeBtn" class="primary">Resume (P)</button>
+        <button id="quitBtn" class="ghost">Quit to start</button>
+      </div>
+    </div>
+  </div>
+  <div id="modal" class="overlay hidden" role="dialog" aria-modal="true"><div class="panel" id="modalPanel"></div></div>
+  <div id="ghost" class="ghost-drag hidden"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

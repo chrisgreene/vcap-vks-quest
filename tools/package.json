@@ -1,0 +1,14 @@
+{
+  "name": "vcap-vks-quest-tools",
+  "version": "1.0.0",
+  "scripts": {
+    "build-data": "node build-data.mjs",
+    "check": "node check-bank.mjs",
+    "verify": "node check-bank.mjs && node play-verify.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  },
+  "private": true
+}

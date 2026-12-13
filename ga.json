@@ -1,0 +1,177 @@
+{
+ "id": "vcap-vks-quest",
+ "title": "VKS On-Call",
+ "version": "1.0.0",
+ "tagline": "Keep a VCF fleet alive by resolving VKS incidents: every miss costs cluster health, streaks multiply your score, and each shift ends in a Sev-1 boss.",
+ "genre": "quiz roguelite (incident response)",
+ "domain": "VMware vSphere Supervisor and vSphere Kubernetes Service (VKS) on VCF 9: the VCAP-VCF VKS 3V0-24.25 exam objectives",
+ "knowledgeGoal": "Answer each 3V0-24.25 practice item correctly in its native exam item type (multiple choice, multiple selection, build list, matching, drag and drop, hot area, point and click) and understand why, from the cited course source.",
+ "entry": "game/index.html",
+ "minutes": 25,
+ "workflow": "quiz-roguelite",
+ "catalogue": {
+  "setting": "vcf-platform-ops-war-room",
+  "era": "present-day",
+  "coreVerb": "resolve-incidents",
+  "layout": "ops-dashboard",
+  "paletteFamily": "navy-teal-amber-red"
+ },
+ "look": {
+  "dimension": "2d",
+  "style": "flat ops dashboard",
+  "palette": [
+   "#0b1222",
+   "#15213b",
+   "#00d1b2",
+   "#ffb547",
+   "#ff5d6c",
+   "#3ddc84",
+   "#e8eefc"
+  ],
+  "conceit": "A pager-driven on-call shift: cluster health as ten node lights, a streak multiplier, and red Sev-1 boss banners."
+ },
+ "viewport": {
+  "width": 1280,
+  "height": 800
+ },
+ "i18n": {
+  "locales": [
+   "en"
+  ],
+  "default": "en",
+  "viewports": {
+   "phone": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+   }
+  }
+ },
+ "onboarding": {
+  "firstAction": "start"
+ },
+ "firstlook": {
+  "en": {
+   "about": [
+    "VKS exam review",
+    "on-call platform engineer"
+   ],
+   "goal": [
+    "clear every shift",
+    "keep cluster health above zero"
+   ],
+   "firstAction": [
+    "start on-call shift"
+   ],
+   "confirmed": [
+    "shift 1",
+    "incident 1"
+   ],
+   "nextAction": [
+    "resolve the first incident"
+   ]
+  }
+ },
+ "inputWitness": {
+  "version": 2,
+  "cases": [
+   {
+    "id": "start-by-click",
+    "seed": 1,
+    "events": [
+     {
+      "kind": "click",
+      "target": "#start"
+     }
+    ],
+    "expect": {
+     "source": "state",
+     "path": [
+      "screen"
+     ],
+     "equals": "play"
+    }
+   },
+   {
+    "id": "start-by-keyboard",
+    "seed": 1,
+    "events": [
+     {
+      "kind": "key",
+      "key": "Enter"
+     }
+    ],
+    "expect": {
+     "source": "state",
+     "path": [
+      "screen"
+     ],
+     "equals": "play"
+    }
+   },
+   {
+    "id": "pause-by-key",
+    "seed": 1,
+    "events": [
+     {
+      "kind": "key",
+      "key": "Enter"
+     },
+     {
+      "kind": "key",
+      "key": "p"
+     }
+    ],
+    "expect": {
+     "source": "state",
+     "path": [
+      "paused"
+     ],
+     "equals": true
+    }
+   }
+  ]
+ },
+ "controls": {
+  "start": "#start",
+  "pause": "#pauseBtn",
+  "resume": "#resumeBtn",
+  "quit": "#quitBtn",
+  "playAgain": "#again",
+  "keys": {
+   "start": "Enter",
+   "pause": [
+    "p",
+    "Escape"
+   ],
+   "submit": "Enter",
+   "choose": "1-9"
+  }
+ },
+ "state": "window.__ga.state()",
+ "content": {
+  "source": "source/question-bank.json",
+  "generated": "game/data/bank.js",
+  "items": 233,
+  "types": {
+   "mc": 91,
+   "ms": 59,
+   "order": 26,
+   "match": 23,
+   "hot": 15,
+   "dnd": 12,
+   "point": 7
+  }
+ },
+ "claims": {
+  "knowledge": true,
+  "agents": false
+ },
+ "verify": {
+  "local": [
+   "node tools/check-bank.mjs",
+   "node tools/play-verify.mjs"
+  ],
+  "note": "The ga CLI (install.sh / ga verify) is not in the public Game-Anything repository or its Linux release, so these local scripts implement the equivalent checks."
+ }
+}
